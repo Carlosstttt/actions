@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   pruebas:
@@ -31,4 +32,14 @@ jobs:
     - name: Test with pytest
       run: pytest -v
     
-    # 5. Crear la imagen
+    # 5. Construir la imagen
+    - name: Construir imagen Docker
+      run: docker build -t ghcr.io/carlosstttt/actions:1.0.0
+
+    # 6. Iniciar sesión en GitHub - se debe crear la variable o secret token
+    - name: Login en GitHub registry
+      run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+    # 7. Subir la imagen creada
+    - name: Push Docker image
+      run: docker push ghcr.io/carlosstttt/actions:1.0.0
