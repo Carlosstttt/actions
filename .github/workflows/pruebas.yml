@@ -1,0 +1,34 @@
+name: Pruebas automatizadas con pytest
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+
+    # Levantar una maquina virtual con Ubuntu
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Descargar el codigo del repositorio
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    # 2. Configurar el entorno de Python
+    - name: Configure Python
+      uses: actions/setup-python@v3
+      with:
+        python-version: "3.10"
+    # 3. Instalar dependencias
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+    # 4. Ejecutar pruebas
+    - name: Test with pytest
+      run: pytest -v
+    
+    # 5. Crear la imagen
